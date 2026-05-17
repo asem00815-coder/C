@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Язык C и Робототехника</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">C <span>&amp;</span> Robotics</a>
+        <div class="header-right">
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <button class="theme-btn" id="theme-btn" aria-label="Переключить тему">
+                <svg id="icon-dark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg id="icon-light" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1"  x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22"   x2="5.64"  y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1"  y1="12" x2="3"  y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22"  y1="19.78" x2="5.64"  y2="18.36"/>
+                    <line x1="18.36" y1="5.64"  x2="19.78" y2="4.22"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+    <div class="page-wrap">
+        <section class="hero anim d1">
+            <h1 data-key="heroTitle">Язык C и Робототехника</h1>
+            <p class="hero-sub" data-key="heroSub">Фундамент цифрового мира и основа управляющего кода современных роботов: с нуля до понимания за одну страницу.</p>
+        </section>
+        <section class="section anim d2" id="what">
+            <h2 class="section-title" data-key="whatTitle">Что такое язык C?</h2>
+            <p data-key="whatP1"><strong>Язык C</strong> — низкоуровневый компилируемый язык программирования, созданный <strong>Деннисом Ритчи</strong> в Bell Labs в <strong>1972</strong> году. Он лежит в основе операционных систем Unix/Linux, ядра Windows и прошивок большинства микроконтроллеров на планете.</p>
+            <p data-key="whatP2">C даёт программисту прямой доступ к памяти через <strong>указатели</strong>, максимальную скорость исполнения и полный контроль над железом. Именно поэтому он незаменим в робототехнике, где каждая миллисекунда реакции критична.</p>
+            <p data-key="whatP3">На базе C в 1983 году Бьёрн Страуструп создал <strong>C++</strong> — добавив объектно-ориентированное программирование. Сегодня связка C/C++ — стандарт для встраиваемых систем, робототехники и высокопроизводительных приложений.</p>
+            <table class="info-table">
+                <tr>
+                    <td data-key="tAuthorC">Автор C</td>
+                    <td>Деннис Ритчи, Bell Labs</td>
+                </tr>
+                <tr>
+                    <td data-key="tYearC">Год создания C</td>
+                    <td>1972</td>
+                </tr>
+                <tr>
+                    <td data-key="tAuthorCpp">Автор C++</td>
+                    <td>Бьёрн Страуструп</td>
+                </tr>
+                <tr>
+                    <td data-key="tYearCpp">Год создания C++</td>
+                    <td>1983</td>
+                </tr>
+                <tr>
+                    <td data-key="tTyping">Типизация</td>
+                    <td data-key="tTypingV">Статическая, строгая</td>
+                </tr>
+                <tr>
+                    <td data-key="tCompile">Исполнение</td>
+                    <td data-key="tCompileV">Компилируемый — напрямую в машинный код</td>
+                </tr>
+                <tr>
+                    <td data-key="tUsed">Применяется в</td>
+                    <td data-key="tUsedV">ОС, микроконтроллеры, робототехника, игровые движки</td>
+                </tr>
+            </table>
+            <div class="photo-slot">
+                <img src="images/dennis_ritchie.jpg" data-alt-key="ph1Alt" alt="Деннис Ритчи — создатель языка C" class="photo">
+                <p class="photo-caption">
+                    <span data-key="ph1Cap">Деннис Ритчи (1941–2011), Bell Labs — создатель языка C и соавтор Unix.</span>
+                </p>
+            </div>
+        </section>
+        <section class="section anim d2" id="syntax">
+            <h2 class="section-title" data-key="syntaxTitle">Синтаксис: первый взгляд</h2>
+            <p data-key="syntaxP1">C выглядит строже Python — но именно эта строгость даёт скорость и предсказуемость. Вот базовые конструкции, которые встречаются в любом робототехническом коде.</p>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+                    <span class="code-lang">hello_robot.c</span>
+                </div>
+
+<div class="code-body">
+    <span class="cmt">/* Первая программа на C */</span>
+    <span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+    <span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+        <span class="fn">printf</span>(<span class="str">"Hello, Robot!\n"</span>);
+        <span class="kw">return</span> <span class="num">0</span>;
+    }
+</div>
+
+            </div>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+                    <span class="code-lang">servo_control.c — управление сервоприводом через GPIO</span>
+                </div>
+
+<div class="code-body">
+    <span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+    <span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
+
+    <span class="kw">#define</span> <span class="dec">PWM_PERIOD</span>  <span class="num">20000</span>   <span class="cmt">/* 20 мс = 50 Гц */</span>
+    <span class="kw">#define</span> <span class="dec">SERVO_MIN</span>   <span class="num">1000</span>    <span class="cmt">/* 1 мс  = 0°    */</span>
+    <span class="kw">#define</span> <span class="dec">SERVO_MAX</span>   <span class="num">2000</span>    <span class="cmt">/* 2 мс  = 180°  */</span>
+    <span class="cmt">/* Перевод угла (0–180) в ширину импульса */</span>
+    <span class="kw">uint16_t</span> <span class="fn">angle_to_pulse</span>(<span class="kw">uint8_t</span> angle) {
+        <span class="kw">return</span> <span class="dec">SERVO_MIN</span> + ((<span class="dec">SERVO_MAX</span> - <span class="dec">SERVO_MIN</span>) * angle) / <span class="num">180</span>;
+    }
+
+    <span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+        <span class="kw">uint8_t</span>  target = <span class="num">90</span>;
+        <span class="kw">uint16_t</span> pulse  = <span class="fn">angle_to_pulse</span>(target);
+        <span class="fn">printf</span>(<span class="str">"Угол %d° → импульс %d мкс\n"</span>, target, pulse);
+        <span class="kw">return</span> <span class="num">0</span>;
+    }
+</div>
+
+            </div>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+                    <span class="code-lang">robot.cpp — класс C++</span>
+                </div>
+
+<div class="code-body">
+    <span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+    <span class="kw">#include</span> <span class="str">&lt;string&gt;</span>
+
+    <span class="kw">class</span> <span class="cls">Robot</span> {
+    <span class="kw">public</span>:
+        std::string name;
+        <span class="kw">double</span>  speed;  <span class="cmt">// м/с</span>
+        <span class="kw">int</span>     joints;
+
+        <span class="cls">Robot</span>(std::string n, <span class="kw">double</span> s, <span class="kw">int</span> j)
+            : name(n), speed(s), joints(j) {}
+
+        <span class="kw">void</span> <span class="fn">status</span>() <span class="kw">const</span> {
+            std::cout &lt;&lt; <span class="str">"Robot: "</span>   &lt;&lt; name
+                    &lt;&lt; <span class="str">" | Speed: "</span> &lt;&lt; speed   &lt;&lt; <span class="str">" m/s"</span>
+                    &lt;&lt; <span class="str">" | Joints: "</span> &lt;&lt; joints &lt;&lt; std::endl;
+        }
+    };
+
+    <span class="kw">int</span> <span class="fn">main</span>() {
+        <span class="cls">Robot</span> atlas(<span class="str">"Atlas"</span>, <span class="num">2.5</span>, <span class="num">28</span>);
+        atlas.<span class="fn">status</span>();
+        <span class="kw">return</span> <span class="num">0</span>;
+    }
+</div>
+
+            </div>
+        </section>
+        <section class="section anim d3" id="atlas">
+            <h2 class="section-title" data-key="atlasTitle">Atlas — робот Boston Dynamics</h2>
+            <p data-key="atlasP1"><strong>Atlas</strong> — двуногий гуманоидный робот компании <strong>Boston Dynamics</strong>. Управляющий код низкого уровня написан на C/C++. Робот способен бегать, прыгать, делать сальто и самостоятельно ориентироваться в пространстве благодаря алгоритмам реального времени.</p>
+            <p data-key="atlasP2">Системы управления Atlas работают с частотой обновления порядка 1000 Гц — тысяча решений в секунду для удержания баланса. Это невозможно реализовать на языках со сборщиком мусора. Только C/C++ гарантирует нужный детерминизм.</p>
+
+            <ul class="content-list">
+                <li>
+                    <span class="list-marker">—</span>
+                    <div><strong data-key="atlasLi1h">Скорость:</strong>
+                    <span data-key="atlasLi1t"> до 2.5 м/с при беге, устойчивость на неровной поверхности.</span></div>
+                </li>
+                <li>
+                    <span class="list-marker">—</span>
+                    <div><strong data-key="atlasLi2h">Суставы:</strong>
+                    <span data-key="atlasLi2t"> 28 гидравлических суставов, управляемых независимыми ПИД-регуляторами в реальном времени.</span></div>
+                </li>
+                <li>
+                    <span class="list-marker">—</span>
+                    <div><strong data-key="atlasLi3h">Навигация:</strong>
+                    <span data-key="atlasLi3t"> стереовидение + LIDAR, ориентация без GPS в незнакомой среде.</span></div>
+                </li>
+                <li>
+                    <span class="list-marker">—</span>
+                    <div><strong data-key="atlasLi4h">Батарея:</strong>
+                    <span data-key="atlasLi4t"> около 1 часа автономной работы при полной нагрузке.</span></div>
+                </li>
+                <li>
+                    <span class="list-marker">—</span>
+                    <div><strong data-key="atlasLi5h">Новый Atlas (2024):</strong>
+                    <span data-key="atlasLi5t"> полностью переработанная электрическая платформа вместо гидравлики. Сильнее, тише, точнее.</span></div>
+                </li>
+            </ul>
+            <div class="photo-grid">
+                <div class="photo-slot">
+                    <img src="images/atlas_1.jpg" data-alt-key="ph2Alt" alt="Робот Atlas Boston Dynamics" class="photo">
+                </div>
+                <div class="photo-slot">
+                    <img src="images/atlas_2.jpg" data-alt-key="ph3Alt" alt="Детали конструкции робота Atlas" class="photo">
+                </div>
+            </div>
+        </section>
+        <section class="section anim d4" id="why">
+            <h2 class="section-title" data-key="whyTitle">Почему C/C++ выбирают для роботов?</h2>
+            <p data-key="whyP1">
+                В робототехнике нет места медленным языкам. Пять конкретных причин,
+                по которым C и C++ остаются стандартом индустрии.
+            </p>
+
+            <ul class="content-list">
+                <li>
+                    <span class="list-marker">01</span>
+                    <div>
+                        <strong data-key="whyLi1h">Скорость.</strong>
+                        <span data-key="whyLi1t"> Компилированный код C работает в 10–100 раз быстрее интерпретируемых языков. Задержка даже в 1 мс может нарушить баланс шагающего робота.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="list-marker">02</span>
+                    <div>
+                        <strong data-key="whyLi2h">Прямая работа с железом.</strong>
+                        <span data-key="whyLi2t"> C позволяет напрямую обращаться к регистрам процессора, ШИМ-каналам, портам GPIO и прерываниям — без лишних абстракций.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="list-marker">03</span>
+                    <div>
+                        <strong data-key="whyLi3h">Предсказуемость.</strong>
+                        <span data-key="whyLi3t"> Нет сборщика мусора, нет скрытых пауз. Время выполнения каждой функции известно заранее — обязательное требование для RTOS.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="list-marker">04</span>
+                    <div>
+                        <strong data-key="whyLi4h">Портируемость.</strong>
+                        <span data-key="whyLi4t"> Один и тот же код работает на Arduino Uno, Raspberry Pi, STM32 и промышленных ПЛК. Смена платформы — это смена заголовочных файлов.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="list-marker">05</span>
+                    <div>
+                        <strong data-key="whyLi5h">ROS / ROS 2.</strong>
+                        <span data-key="whyLi5t"> Robot Operating System — отраслевой стандарт — написан на C/C++ и поддерживает манипуляторы, дроны и автономные автомобили.</span>
+                    </div>
+                </li>
+            </ul>
+            <div class="photo-slot">
+                <img src="images/arduino_board.jpg" data-alt-key="ph4Alt" alt="Плата Arduino — популярная платформа для обучения робототехнике" class="photo">
+            </div>
+        </section>
+        <section class="section anim d4" id="usage">
+            <h2 class="section-title" data-key="usageTitle">Где используется C/C++ в реальных системах?</h2>
+            <p data-key="usageP1">Если устройство работает без человека и должно реагировать мгновенно — внутри почти наверняка C или C++.</p>
+
+            <div class="fact-grid">
+                <div class="fact-card">
+                    <div class="fact-card-label" data-key="fc1Label">Операционные системы</div>
+                    <p data-key="fc1Text">Ядро Linux, Windows NT и macOS написаны на C. Каждый раз, когда вы нажимаете клавишу, срабатывает C-код.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-card-label" data-key="fc2Label">Промышленные роботы</div>
+                    <p data-key="fc2Text">KUKA, ABB, FANUC — манипуляторы на заводах управляются C/C++ поверх RTOS. Точность позиционирования — доли миллиметра.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-card-label" data-key="fc3Label">Автономные автомобили</div>
+                    <p data-key="fc3Text">Алгоритмы управления Tesla Autopilot и Waymo написаны на C++. Python используется только на этапе прототипирования.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-card-label" data-key="fc4Label">Космос и авиация</div>
+                    <p data-key="fc4Text">Марсоходы NASA, бортовые компьютеры самолётов, системы управления ракетами — C с жёсткой сертификацией по стандарту MISRA.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-card-label" data-key="fc5Label">Игровые движки</div>
+                    <p data-key="fc5Text">Unreal Engine и Unity написаны на C++. Вся физика, рендеринг и коллизии работают на скорости нативного кода.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-card-label" data-key="fc6Label">Встраиваемые системы</div>
+                    <p data-key="fc6Text">Умные часы, принтеры, медицинское оборудование, автомобильная электроника — микроконтроллеры с прошивкой на C.</p>
+                </div>
+            </div>
+            <div class="photo-slot">
+                <img src="images/industrial_robot.jpg" data-alt-key="ph5Alt" alt="Промышленный робот-манипулятор на заводе" class="photo">
+            </div>
+        </section>
+        <section class="section anim d5" id="start">
+            <h2 class="section-title" data-key="startTitle">С чего начать?</h2>
+            <p data-key="startP1">Освоить C реально за несколько недель при регулярной практике. Минимальный путь от нуля до первой работающей схемы.</p>
+            <ul class="content-list">
+                <li>
+                    <span class="list-marker">1.</span>
+                    <div data-key="startLi1">
+                        Установите компилятор <strong>GCC</strong>: на Windows — MinGW или WSL,
+                        на macOS — Xcode Command Line Tools, на Linux — уже встроен.
+                        Проверьте: <code class="inline-code">gcc --version</code>
+                    </div>
+                </li>
+                <li>
+                    <span class="list-marker">2.</span>
+                    <div data-key="startLi2">
+                        Откройте <strong>VS Code</strong> с расширением C/C++ от Microsoft.
+                        Напишите первую программу — классический Hello World.
+                    </div>
+                </li>
+                <li>
+                    <span class="list-marker">3.</span>
+                    <div data-key="startLi3">
+                        Пройдите учебник W3Schools по C или прочитайте книгу
+                        <strong>«Язык программирования C»</strong> Кернигана и Ритчи —
+                        классику, которую читают уже 50 лет.
+                    </div>
+                </li>
+                <li>
+                    <span class="list-marker">4.</span>
+                    <div data-key="startLi4">
+                        Купите плату <strong>Arduino Uno</strong>. Помигайте светодиодом,
+                        покрутите сервопривод — это даст понимание, как код управляет физическим миром.
+                    </div>
+                </li>
+                <li>
+                    <span class="list-marker">5.</span>
+                    <div data-key="startLi5">
+                        Освоившись с C — переходите на <strong>C++</strong> и изучайте ROS 2.
+                        Это прямой путь в профессиональную робототехнику.
+                    </div>
+                </li>
+            </ul>
+        </section>
+        <div class="cta-section anim d6">
+            <h2 data-key="ctaTitle">Готов начать?</h2>
+            <p data-key="ctaP">Установи компилятор, открой учебник — и через час напишешь первую программу, которая управляет светодиодом или сервоприводом.</p>
+            <div class="btn-row">
+                <a href="https://gcc.gnu.org/" target="_blank" class="btn btn-primary" data-key="btn1">Установить GCC</a>
+                <a href="https://www.w3schools.com/c/" target="_blank" class="btn btn-secondary" data-key="btn2">Учебник C (W3Schools)</a>
+                <a href="https://beej.us/guide/bgc/" target="_blank" class="btn btn-secondary" data-key="btn3">Beej's Guide to C</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <span data-key="footerText">Язык C &amp; Робототехника &nbsp;|&nbsp; Учебный проект</span>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
